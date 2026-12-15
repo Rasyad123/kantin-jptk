@@ -135,3 +135,71 @@ class MenuAplikasi:
             print("Menu berhasil dihapus.")
         else:
             print("Penghapusan dibatalkan.")
+
+
+
+
+def buat_pesanan(self):
+        if len(self.kantin.tampilkan_menu()) == 0:
+            print("Belum ada menu.")
+            return
+        self.tampilkan_daftar_menu()
+        nama = self.input_teks("Nama pelanggan: ")
+        keranjang = {}
+ 
+        while True:
+            kode = input("Kode menu (Enter untuk selesai): ").strip()
+            if kode == "":
+                break
+            jumlah = self.input_angka("Jumlah: ")
+            hasil = self.kantin.isi_keranjang(keranjang, kode, jumlah)
+            if hasil == "OK":
+                print("Item masuk keranjang.")
+            else:
+                print(hasil)
+ 
+        if len(keranjang) == 0:
+            print("Keranjang kosong. Pesanan dibatalkan.")
+            return
+ 
+        pesanan = self.kantin.buat_pesanan(nama, keranjang)
+        if pesanan is None:
+            print("Pesanan gagal. Periksa stok dan kode menu.")
+        else:
+            pesanan.tampilkan_struk()
+ 
+def lihat_pesanan(self):
+        daftar = self.kantin.lihat_pesanan()
+        if len(daftar) == 0:
+            print("Belum ada pesanan.")
+            return
+        for pesanan in daftar:
+            print(pesanan.tampilkan_info())
+        total = self.kantin.total_pendapatan()
+        print("Total pendapatan:", format_rupiah(total))
+ 
+        nomor = input("ID untuk lihat struk (Enter untuk kembali): ")
+        if nomor == "":
+            return
+        pesanan = self.kantin.cari_pesanan(nomor)
+        if pesanan is None:
+            print("ID pesanan tidak ditemukan.")
+        else:
+            pesanan.tampilkan_struk()
+ 
+def cari_menu(self):
+        kata = self.input_teks("Kode atau nama: ")
+        hasil = self.kantin.cari_menu(kata)
+        if len(hasil) == 0:
+            print("Menu tidak ditemukan.")
+        for menu in hasil:
+            print(menu.tampilkan_info())
+ 
+ 
+if __name__ == "__main__":
+    from manajemen_kantin import ManajemenKantin
+ 
+    kantin = ManajemenKantin()
+    kantin.tambah_menu(MenuMakanan("M01", "Nasi Goreng", 15000, 5))
+    aplikasi = MenuAplikasi(kantin)
+    aplikasi.jalankan()
