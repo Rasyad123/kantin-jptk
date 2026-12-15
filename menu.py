@@ -1,6 +1,6 @@
 from menu_makanan import MenuMakanan, format_rupiah
  
- 
+ #ppppp
 class MenuAplikasi:
     def __init__(self, kantin):
         self.kantin = kantin   # objek ManajemenKantin
