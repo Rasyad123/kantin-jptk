@@ -42,6 +42,14 @@ class ManajemenKantin:
         menu.harga = harga
         menu.stok = stok
         return True
+    
+    def hapus_menu(self, kode):
+            kode = kode.strip().upper()
+            if kode in self.daftar_menu:
+                del self.daftar_menu[kode]
+                return True
+            return False
+    
 
 
     # Bagian 2. Tambah pilihan tanpa mengurangi stok.
@@ -122,9 +130,4 @@ if __name__ == "__main__":
 
 
  
-    def hapus_menu(self, kode):
-        kode = kode.strip().upper()
-        if kode in self.daftar_menu:
-            del self.daftar_menu[kode]
-            return True
-        return False
+   
