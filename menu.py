@@ -139,7 +139,7 @@ class MenuAplikasi:
 
 
 
-def buat_pesanan(self):
+    def buat_pesanan(self):
         if len(self.kantin.tampilkan_menu()) == 0:
             print("Belum ada menu.")
             return
@@ -168,7 +168,7 @@ def buat_pesanan(self):
         else:
             pesanan.tampilkan_struk()
  
-def lihat_pesanan(self):
+    def lihat_pesanan(self):
         daftar = self.kantin.lihat_pesanan()
         if len(daftar) == 0:
             print("Belum ada pesanan.")
@@ -187,7 +187,7 @@ def lihat_pesanan(self):
         else:
             pesanan.tampilkan_struk()
  
-def cari_menu(self):
+    def cari_menu(self):
         kata = self.input_teks("Kode atau nama: ")
         hasil = self.kantin.cari_menu(kata)
         if len(hasil) == 0:
