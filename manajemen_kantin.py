@@ -1,5 +1,6 @@
 # Developer 3
 from pesanan import Pesanan
+from menu_makanan import MenuMakanan
  
  
 class ManajemenKantin:
@@ -52,7 +53,6 @@ class ManajemenKantin:
     
 
 
-    # Bagian 2. Tambah pilihan tanpa mengurangi stok.
     def isi_keranjang(self, keranjang, kode, jumlah):
         kode = kode.strip().upper()
         menu = self.cari_kode(kode)
@@ -61,7 +61,7 @@ class ManajemenKantin:
         if jumlah <= 0:
             return "Jumlah harus lebih dari 0."
  
-        # Jika M01 sudah ada, jumlahkan dengan pilihan sebelumnya.
+        
         if kode in keranjang:
             jumlah = keranjang[kode] + jumlah
         if not menu.stok_cukup(jumlah):
@@ -108,25 +108,25 @@ class ManajemenKantin:
         return total
  
  
-if __name__ == "__main__":
-    from menu_makanan import MenuMakanan
- 
-    kantin = ManajemenKantin()
-    nasi = MenuMakanan("M01", "Nasi Goreng", 15000, 10)
-    teh = MenuMakanan("D01", "Es Teh Manis", 4000, 20)
-    print("Tambah M01:", kantin.tambah_menu(nasi))
-    print("Tambah D01:", kantin.tambah_menu(teh))
-    print("Tambah M01 lagi:", kantin.tambah_menu(nasi))
-    print("Cari soto:", kantin.cari_menu("soto"))
-    print("Ubah stok -5:", kantin.ubah_menu("M01", 15000, -5))
- 
-    keranjang = {"M01": 2, "D01": 3}
-    pesanan = kantin.buat_pesanan("Budi", keranjang)
-    print("Total:", pesanan.hitung_total())
-    print("Stok M01:", nasi.stok)
-    print("Pesan 100 teh:", kantin.buat_pesanan("Ani", {"D01": 100}))
-    print("Kode salah:", kantin.buat_pesanan("Ani", {"X99": 1}))
-    print("Hapus D01:", kantin.hapus_menu("D01"))
+
+    
+
+kantin = ManajemenKantin()
+nasi = MenuMakanan("M01", "Nasi Goreng", 15000, 10)
+teh = MenuMakanan("D01", "Es Teh Manis", 4000, 20)
+print("Tambah M01:", kantin.tambah_menu(nasi))
+print("Tambah D01:", kantin.tambah_menu(teh))
+print("Tambah M01 lagi:", kantin.tambah_menu(nasi))
+print("Cari soto:", kantin.cari_menu("soto"))
+print("Ubah stok -5:", kantin.ubah_menu("M01", 15000, -5))
+
+keranjang = {"M01": 2, "D01": 3}
+pesanan = kantin.buat_pesanan("Budi", keranjang)
+print("Total:", pesanan.hitung_total())
+print("Stok M01:", nasi.stok)
+print("Pesan 100 teh:", kantin.buat_pesanan("Ani", {"D01": 100}))
+print("Kode salah:", kantin.buat_pesanan("Ani", {"X99": 1}))
+print("Hapus D01:", kantin.hapus_menu("D01"))
 
 
  

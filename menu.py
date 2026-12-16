@@ -1,14 +1,13 @@
 from menu_makanan import MenuMakanan, format_rupiah
+from manajemen_kantin import ManajemenKantin
  
- #ppppp
+ 
 class MenuAplikasi:
     def __init__(self, kantin):
-        self.kantin = kantin   # objek ManajemenKantin
- 
-    # ===================== BANTUAN INPUT =====================
+        self.kantin = kantin  
+
  
     def input_angka(self, teks):
-        # Ulangi sampai input bisa diubah menjadi bilangan bulat.
         while True:
             data = input(teks).strip()
             try:
@@ -48,7 +47,7 @@ class MenuAplikasi:
             else:
                 print("Pilihan tidak valid.")
  
-    # ======================= KELOLA MENU =======================
+
  
     def kelola_menu(self):
         while True:
@@ -101,7 +100,7 @@ class MenuAplikasi:
             print("Menu tidak ditemukan.")
             return
  
-        # Nilai yang tidak diedit tetap memakai data lama.
+
         print(menu.tampilkan_info())
         harga = menu.harga
         stok = menu.stok
@@ -196,10 +195,10 @@ class MenuAplikasi:
             print(menu.tampilkan_info())
  
  
-if __name__ == "__main__":
-    from manajemen_kantin import ManajemenKantin
+
+    
  
-    kantin = ManajemenKantin()
-    kantin.tambah_menu(MenuMakanan("M01", "Nasi Goreng", 15000, 5))
-    aplikasi = MenuAplikasi(kantin)
-    aplikasi.jalankan()
+kantin = ManajemenKantin()
+kantin.tambah_menu(MenuMakanan("M01", "Nasi Goreng", 15000, 5))
+aplikasi = MenuAplikasi(kantin)
+aplikasi.jalankan()
