@@ -141,5 +141,3 @@ Jalankan tiap modul class secara langsung untuk menguji bagian masing-masing.
 2. Dev 2, 3 dan 4 bekerja di branch masing-masing. Leader mengelola main.
 3. Developer melakukan push lalu membuat Pull Request ke `main`. Leader melakukan code review dan merge.
 4. Urutan merge: `feature/model`, lalu `feature/manajemen-data`, lalu `feature/menu`.
-5. Simulasi merge conflict dilakukan di branch `latihan-konflik` agar `main` tetap aman.
-6. Simulasi rollback menggunakan `git restore` dan `git restore --source=<commit-id>`.
