@@ -4,11 +4,6 @@ Tugas Besar UAS Pemrograman Terstruktur, **Kelompok 4**.
 Aplikasi console (terminal) berbasis Python OOP untuk mencatat menu makanan/minuman
 kantin kampus dan pesanan pelanggan. Dikembangkan secara kolaboratif menggunakan Git & GitHub.
 
-## List Contributor
-- Leader : Rasyad Fajar Pradana
-- Developer 2 : Radya
-- Developer 3 : Aliska 
-- Developer 4 : Iyass
  
 ## Tujuan
  
@@ -116,10 +111,10 @@ Di Windows, jika perintah `python` tidak dikenali, gunakan `py`.
  
 | Nama atau akun | Peran | File | Branch |
 |---|---|---|---|
-| ... | Leader | main.py, uji_aplikasi.py, README.md | main |
-| ... | Dev 2 | menu_makanan.py, pesanan.py | feature/model |
-| ... | Dev 3 | manajemen_kantin.py | feature/manajemen-data |
-| ... | Dev 4 | menu.py | feature/menu |
+| Rasyad | Leader | main.py, uji_aplikasi.py, README.md | main |
+| Radya | Dev 2 | menu_makanan.py, pesanan.py | feature/model |
+| Aliska | Dev 3 | manajemen_kantin.py | feature/manajemen-data |
+| Iyas | Dev 4 | menu.py | feature/menu |
  
 ## Ringkasan Pengujian
  
