@@ -42,14 +42,3 @@ class MenuMakanan:
     def tampilkan_info(self):
         harga = format_rupiah(self.harga)
         return f"{self.kode} | {self.nama} | {harga} | stok: {self.stok}"
-
-
-# Uji stok dengan 10 porsi nasi. Setelah 3 porsi diambil, tersisa 7.
-# Permintaan 20 porsi ditolak, jadi stok akhir tetap 7.
-nasi = MenuMakanan("m01", "Nasi Goreng", 15000, 10)
-print(nasi.tampilkan_info())
-print("Cukup untuk 5?", nasi.stok_cukup(5))
-print("Kurangi 3:", nasi.kurangi_stok(3))
-print("Stok sekarang:", nasi.stok)
-print("Kurangi 20:", nasi.kurangi_stok(20))
-print("Stok akhir:", nasi.stok)
