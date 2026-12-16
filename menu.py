@@ -221,14 +221,3 @@ class MenuAplikasi:
             print("Menu tidak ditemukan.")
         for menu in hasil:
             print(menu.tampilkan_info())
- 
- 
-
-    
- 
-# Contoh aplikasi dengan satu menu nasi goreng dan stok awal 5 porsi.
-# Contoh ini juga berjalan saat file lain mengimpor menu.py.
-kantin = ManajemenKantin()
-kantin.tambah_menu(MenuMakanan("M01", "Nasi Goreng", 15000, 5))
-aplikasi = MenuAplikasi(kantin)
-aplikasi.jalankan()
