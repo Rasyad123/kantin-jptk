@@ -1,6 +1,5 @@
 # File ini mencatat pesanan pelanggan, menghitung total belanja, dan mencetak struk.
 
-from menu_makanan import MenuMakanan
 from menu_makanan import format_rupiah
 
 

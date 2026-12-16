@@ -1,6 +1,5 @@
 # File ini menampilkan pilihan di terminal dan membaca jawaban pengguna.
 from menu_makanan import MenuMakanan, format_rupiah
-from manajemen_kantin import ManajemenKantin
  
  
 # MenuAplikasi menghubungkan pilihan pengguna dengan pengelola data kantin.

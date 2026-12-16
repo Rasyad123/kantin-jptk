@@ -1,7 +1,6 @@
 # Developer 3
 # File ini mengatur menu, pesanan pelanggan, dan pendapatan kantin.
 from pesanan import Pesanan
-from menu_makanan import MenuMakanan
  
 # Setiap objek ManajemenKantin menyimpan daftar menu dan daftar pesanan.
 class ManajemenKantin:
